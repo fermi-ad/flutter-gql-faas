@@ -55,7 +55,13 @@ When your applications needs to make a call to the FaaS API:
 ```dart
 @override
 Widget build(BuildContext context) {
+
+    // Get the service object from the widget tree.
+
     final service = Faas.api(context);
+
+    // Use `FutureBuilder` to adjust what is displayed while the future
+    // completes.
 
     return FutureBuilder(
         future: service.clinksToUnix(),
