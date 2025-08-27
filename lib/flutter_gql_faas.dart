@@ -1,6 +1,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_controls_auth/flutter_controls_auth.dart';
 import 'package:dart_gql_faas/dart_gql_faas.dart';
 
 /// A widget that provides access to the FaaS Service API. This doesn't

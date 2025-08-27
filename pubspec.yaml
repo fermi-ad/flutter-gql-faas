@@ -12,9 +12,15 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
+  flutter_controls_auth:
+    git:
+      url: https://github.com/fermi-ad/flutter-controls-auth.git
+      ref: main
+
   dart_gql_faas:
     git:
-      url: git@github.com:fermi-ad/dart-gql-faas.git
+      url: https://github.com/fermi-ad/dart-gql-faas.git
       ref: pull-request
 
 dev_dependencies:
