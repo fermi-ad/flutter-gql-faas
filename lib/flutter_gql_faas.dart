@@ -36,6 +36,7 @@ final class Faas {
 final class FaasProvider extends StatelessWidget {
   final Widget child;
   final FaasServiceAPI? service;
+  final int? port;
 
   /// A factory function that creates a [FaasProvider] widget.
   ///
@@ -54,21 +55,34 @@ final class FaasProvider extends StatelessWidget {
       ({required Widget child}) =>
           FaasProvider._(service: service, key: key, child: child);
 
+  /// A factory function that creates a [FaasProvider] widget.
+  ///
+  /// This function returns a function that can be added to the list passed
+  /// to the `providers` parameter of the [StandardApp] widget.
+  ///
+  /// - [port] is the port number to use. The host will be on the default,
+  ///   production host.
+  /// - [key] is an optional identifier for the widget.
+
+  static FaasProvider Function({required Widget child}) factoryUsingPort({
+    required int port,
+    Key? key,
+  }) =>
+      ({required Widget child}) =>
+          FaasProvider._(port: port, key: key, child: child);
+
   // Creates the widget.
-  //
-  // - [child] is the widget subtree that gets added to the tree below this
-  //   widget.
-  // - [key] is an optional identifier for the widget.
-  // - [service] is an optional obect which implements the [FaasServiceAPI]
-  //   interface. If this option is omitted, the widget will use an
-  //   implementation that communicates over the network to the offcial
-  //   control system API. This option is mainly to mock-up a service to
-  //   use in unit tests.
-  const FaasProvider._({this.service, required this.child, super.key});
+  const FaasProvider._({
+    this.service,
+    this.port,
+    required this.child,
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) => _FaasProviderIW(
-    service: service ?? FaasService(jwt: AuthService.getJwt(context)),
+    service:
+        service ?? FaasService(port: port, jwt: AuthService.getJwt(context)),
     child: child,
   );
 }
