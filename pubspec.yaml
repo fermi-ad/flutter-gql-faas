@@ -21,7 +21,7 @@ dependencies:
   dart_gql_faas:
     git:
       url: https://github.com/fermi-ad/dart-gql-faas.git
-      ref: pull-request
+      ref: main
 
 dev_dependencies:
   flutter_test:
