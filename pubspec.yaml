@@ -16,12 +16,13 @@ dependencies:
   flutter_controls_auth:
     git:
       url: https://github.com/fermi-ad/flutter-controls-auth.git
-      ref: main
+    version: ^0.8.0
 
   dart_gql_faas:
+    #path: ../dart-gql-faas
     git:
       url: https://github.com/fermi-ad/dart-gql-faas.git
-      ref: main
+      ref: faas-scan-service
 
 dev_dependencies:
   flutter_test:
