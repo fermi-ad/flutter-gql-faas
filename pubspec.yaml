@@ -16,6 +16,7 @@ dependencies:
   flutter_controls_auth:
     git:
       url: https://github.com/fermi-ad/flutter-controls-auth.git
+      tag_pattern: v{{version}}
     version: ^0.8.0
 
   dart_gql_faas:
